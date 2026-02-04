@@ -5,26 +5,62 @@ export interface MitigationOption {
   recommended: 'Yes' | 'No';
 }
 
+export interface RiskDescription {
+  summary: string;
+  identifiedRisks?: string[];
+}
+
+export interface BackgroundAndContext {
+  documentType?: string;
+  executionDate?: string;
+  parties?: string[];
+  transactionPurpose?: string;
+  currentStatus?: 'Active' | 'Expired' | 'Superseded' | 'Unclear';
+  governingLaw?: string;
+  additionalContext?: string;
+}
+
+export interface SeverityAssessment {
+  score: number;
+  label: 'Negligible' | 'Low' | 'Moderate' | 'High' | 'Critical';
+  rationale: string;
+}
+
+export interface LikelihoodAssessment {
+  score: number;
+  label: 'Remote' | 'Unlikely' | 'Possible' | 'Likely' | 'Almost Certain';
+  rationale: string;
+}
+
+export interface RiskAnalysis {
+  severity: SeverityAssessment;
+  likelihood: LikelihoodAssessment;
+  riskScore: number;
+  riskLevel: 'GREEN' | 'YELLOW' | 'ORANGE' | 'RED';
+}
+
+export interface RiskRegister {
+  riskCategory?: 'Contract' | 'Regulatory' | 'Litigation' | 'IP' | 'Data Privacy' | 'Employment' | 'Corporate' | 'Other';
+  owner?: string;
+  status?: 'Open' | 'Mitigated' | 'Accepted' | 'Closed';
+  nextReviewDate?: string;
+  notes?: string;
+}
+
 export interface LegalAssessmentPayload {
   assessmentDate: string;
   assessor: string;
   matter: string;
   privileged?: 'Yes' | 'No';
-  riskDescription: string;
-  backgroundAndContext?: string;
-  severityScore: number;
-  severityLabel?: string;
-  severityRationale?: string;
-  likelihoodScore: number;
-  likelihoodLabel?: string;
-  likelihoodRationale?: string;
-  riskScore?: number;
-  riskRating: 'GREEN' | 'YELLOW' | 'ORANGE' | 'RED';
-  contributingFactors?: string;
-  mitigatingFactors?: string;
+  riskDescription: RiskDescription;
+  backgroundAndContext?: BackgroundAndContext;
+  riskAnalysis: RiskAnalysis;
+  contributingFactors?: string[];
+  mitigatingFactors?: string[];
   mitigationOptions?: MitigationOption[];
-  recommendedApproach: string;
+  recommendedApproach: string[];
   residualRisk?: string;
-  monitoringPlan?: string;
+  monitoringPlan?: string[];
   nextSteps?: string[];
+  riskRegister?: RiskRegister;
 }
