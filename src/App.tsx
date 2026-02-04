@@ -52,6 +52,13 @@ function App() {
     }
   }
 
+  const getScoreColorClass = (score: number) => {
+    if (score <= 2) return 'score-green'
+    if (score <= 3) return 'score-yellow'
+    if (score <= 4) return 'score-orange'
+    return 'score-red'
+  }
+
   const getRiskLabel = (rating: string) => {
     switch (rating) {
       case 'GREEN': return 'Low Risk'
@@ -364,7 +371,7 @@ function App() {
           <div className="tab-panel">
             {/* Risk Score Formula with Cards */}
             <div className="risk-formula-row">
-              <div className="risk-card severity-card">
+              <div className={`risk-card score-card ${getScoreColorClass(riskAnalysis.severity.score)}`}>
                 <div className="risk-card-top">
                   <span className="risk-card-label">Severity</span>
                   <div className="score-badge">{riskAnalysis.severity.score}</div>
@@ -375,7 +382,7 @@ function App() {
               
               <div className="formula-operator">×</div>
               
-              <div className="risk-card likelihood-card">
+              <div className={`risk-card score-card ${getScoreColorClass(riskAnalysis.likelihood.score)}`}>
                 <div className="risk-card-top">
                   <span className="risk-card-label">Likelihood</span>
                   <div className="score-badge">{riskAnalysis.likelihood.score}</div>

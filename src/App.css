@@ -665,12 +665,10 @@
 .score-badge {
   width: 36px;
   height: 36px;
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
   border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
   font-size: 18px;
   font-weight: 700;
 }
@@ -686,11 +684,7 @@
   font-size: 12px;
   color: #64748b;
   margin: 0;
-  line-height: 1.55;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  line-height: 1.6;
 }
 
 /* Result Badge */
@@ -770,10 +764,6 @@
   .result-badge .result-label {
     margin-top: 0;
   }
-  
-  .risk-rationale {
-    -webkit-line-clamp: unset;
-  }
 }
 
 .risk-card {
@@ -784,12 +774,49 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-.severity-card {
-  border-top: 3px solid #f59e0b;
+/* Score-based color coding for cards - matches matrix colors */
+.score-card {
+  border-top: 3px solid;
 }
 
-.likelihood-card {
-  border-top: 3px solid #8b5cf6;
+/* Green: Score 1-2 (Negligible/Low, Remote/Unlikely) */
+.score-card.score-green {
+  border-top-color: #86efac;
+}
+
+.score-card.score-green .score-badge {
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  color: #166534;
+}
+
+/* Yellow: Score 3 (Moderate, Possible) */
+.score-card.score-yellow {
+  border-top-color: #fde047;
+}
+
+.score-card.score-yellow .score-badge {
+  background: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+  color: #854d0e;
+}
+
+/* Orange: Score 4 (High, Likely) */
+.score-card.score-orange {
+  border-top-color: #fdba74;
+}
+
+.score-card.score-orange .score-badge {
+  background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
+  color: #9a3412;
+}
+
+/* Red: Score 5 (Critical, Almost Certain) */
+.score-card.score-red {
+  border-top-color: #fca5a5;
+}
+
+.score-card.score-red .score-badge {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  color: #991b1b;
 }
 
 /* Risk Matrix */
