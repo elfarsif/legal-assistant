@@ -622,71 +622,174 @@
   color: #334155;
 }
 
-/* Risk Analysis Grid */
-.risk-analysis-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+/* Risk Formula Row */
+.risk-formula-row {
+  display: flex;
+  align-items: center;
   gap: 16px;
   margin-bottom: 24px;
+}
+
+.risk-formula-row .risk-card {
+  flex: 1;
+  min-width: 0;
+  padding: 18px 20px;
+}
+
+.risk-formula-row .formula-operator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 300;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+/* Risk Card Top Row */
+.risk-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.risk-card-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748b;
+}
+
+.score-badge {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.risk-level-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 8px 0;
+}
+
+.risk-rationale {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Result Badge */
+.result-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+  border-radius: 12px;
+  min-width: 100px;
+  flex-shrink: 0;
+}
+
+.result-badge .result-score {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.result-badge .result-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* Responsive Formula Row */
+@media (max-width: 800px) {
+  .risk-formula-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  .risk-formula-row .risk-card {
+    flex: 1 1 calc(50% - 50px);
+    min-width: 180px;
+  }
+  
+  .risk-formula-row .formula-operator {
+    font-size: 22px;
+  }
+  
+  .result-badge {
+    min-width: 80px;
+    padding: 12px 16px;
+  }
+  
+  .result-badge .result-score {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .risk-formula-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .risk-formula-row .risk-card {
+    flex: none;
+    width: 100%;
+  }
+  
+  .risk-formula-row .formula-operator {
+    padding: 4px 0;
+    font-size: 24px;
+  }
+  
+  .result-badge {
+    flex-direction: row;
+    gap: 12px;
+    padding: 14px 20px;
+  }
+  
+  .result-badge .result-label {
+    margin-top: 0;
+  }
+  
+  .risk-rationale {
+    -webkit-line-clamp: unset;
+  }
 }
 
 .risk-card {
   background: white;
   border-radius: 12px;
-  padding: 24px;
+  padding: 20px;
   border: 1px solid #e2e8f0;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .severity-card {
-  border-left: 4px solid #f59e0b;
+  border-top: 3px solid #f59e0b;
 }
 
 .likelihood-card {
-  border-left: 4px solid #8b5cf6;
-}
-
-.risk-card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.risk-card-header h3 {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 600;
-  color: #64748b;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.score-circle {
-  width: 44px;
-  height: 44px;
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.risk-label-text {
-  font-size: 20px;
-  font-weight: 700;
-  color: #0f172a;
-  margin: 0 0 10px 0;
-}
-
-.risk-rationale {
-  font-size: 13px;
-  color: #475569;
-  margin: 0;
-  line-height: 1.65;
+  border-top: 3px solid #8b5cf6;
 }
 
 /* Risk Matrix */
@@ -1176,10 +1279,6 @@
 
   .meta-grid {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .risk-analysis-grid {
-    grid-template-columns: 1fr;
   }
 
   .factors-grid {

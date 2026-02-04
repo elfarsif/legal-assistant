@@ -362,23 +362,33 @@ function App() {
         {/* Risk Analysis Tab */}
         {activeTab === 'risk-analysis' && (
           <div className="tab-panel">
-            <div className="risk-analysis-grid">
+            {/* Risk Score Formula with Cards */}
+            <div className="risk-formula-row">
               <div className="risk-card severity-card">
-                <div className="risk-card-header">
-                  <h3>Severity</h3>
-                  <div className="score-circle">{riskAnalysis.severity.score}</div>
+                <div className="risk-card-top">
+                  <span className="risk-card-label">Severity</span>
+                  <div className="score-badge">{riskAnalysis.severity.score}</div>
                 </div>
-                <p className="risk-label-text">{riskAnalysis.severity.label}</p>
+                <p className="risk-level-name">{riskAnalysis.severity.label}</p>
                 <p className="risk-rationale">{riskAnalysis.severity.rationale}</p>
               </div>
               
+              <div className="formula-operator">×</div>
+              
               <div className="risk-card likelihood-card">
-                <div className="risk-card-header">
-                  <h3>Likelihood</h3>
-                  <div className="score-circle">{riskAnalysis.likelihood.score}</div>
+                <div className="risk-card-top">
+                  <span className="risk-card-label">Likelihood</span>
+                  <div className="score-badge">{riskAnalysis.likelihood.score}</div>
                 </div>
-                <p className="risk-label-text">{riskAnalysis.likelihood.label}</p>
+                <p className="risk-level-name">{riskAnalysis.likelihood.label}</p>
                 <p className="risk-rationale">{riskAnalysis.likelihood.rationale}</p>
+              </div>
+              
+              <div className="formula-operator">=</div>
+              
+              <div className={`result-badge ${getRiskColorClass(riskAnalysis.riskLevel)}`}>
+                <span className="result-score">{riskScore}</span>
+                <span className="result-label">{getRiskLabel(riskAnalysis.riskLevel)}</span>
               </div>
             </div>
 
